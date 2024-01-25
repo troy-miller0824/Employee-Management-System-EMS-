@@ -24,11 +24,11 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Employee", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("EmployeeId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("EmployeeId"));
 
                     b.Property<string>("Address")
                         .IsRequired()
@@ -63,17 +63,22 @@ namespace Backend.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("integer");
 
+                    b.Property<int>("ScheduleId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("State")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.HasKey("Id");
+                    b.HasKey("EmployeeId");
 
                     b.HasIndex("PayGradeId");
 
                     b.HasIndex("PersonalInfoId");
 
                     b.HasIndex("RoleId");
+
+                    b.HasIndex("ScheduleId");
 
                     b.ToTable("Employees");
                 });
@@ -92,6 +97,30 @@ namespace Backend.Migrations
                     b.HasKey("PayGradeId");
 
                     b.ToTable("PayGrade");
+                });
+
+            modelBuilder.Entity("Backend.Models.Performance", b =>
+                {
+                    b.Property<int>("PerformanceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PerformanceId"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("integer");
+
+                    b.Property<float>("Sales")
+                        .HasColumnType("real");
+
+                    b.HasKey("PerformanceId");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("Performance");
                 });
 
             modelBuilder.Entity("Backend.Models.PersonalInfo", b =>
@@ -141,6 +170,86 @@ namespace Backend.Migrations
                     b.ToTable("Role");
                 });
 
+            modelBuilder.Entity("Backend.Models.Schedule", b =>
+                {
+                    b.Property<int>("ScheduleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ScheduleId"));
+
+                    b.Property<DateTime>("FridayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FridayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("MondayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("MondayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SaturdayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SaturdayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SundayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("SundayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ThursdayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ThursdayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("TuesdayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("TuesdayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("WednesdayEnd")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("WednesdayStart")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("ScheduleId");
+
+                    b.ToTable("Schedule");
+                });
+
+            modelBuilder.Entity("Backend.Models.TimeOffRequest", b =>
+                {
+                    b.Property<int>("TimeOffRequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("TimeOffRequestId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("TimeOffDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("TimeOffRequestId");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("TimeOffRequest");
+                });
+
             modelBuilder.Entity("Backend.Models.Employee", b =>
                 {
                     b.HasOne("Backend.Models.PayGrade", "PayGrade")
@@ -161,11 +270,48 @@ namespace Backend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Backend.Models.Schedule", "Schedule")
+                        .WithMany()
+                        .HasForeignKey("ScheduleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("PayGrade");
 
                     b.Navigation("PersonalInfo");
 
                     b.Navigation("Role");
+
+                    b.Navigation("Schedule");
+                });
+
+            modelBuilder.Entity("Backend.Models.Performance", b =>
+                {
+                    b.HasOne("Backend.Models.Employee", "Employee")
+                        .WithMany("Performance")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("Backend.Models.TimeOffRequest", b =>
+                {
+                    b.HasOne("Backend.Models.Employee", "Employee")
+                        .WithMany("TimeOffRequest")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("Backend.Models.Employee", b =>
+                {
+                    b.Navigation("Performance");
+
+                    b.Navigation("TimeOffRequest");
                 });
 #pragma warning restore 612, 618
         }
