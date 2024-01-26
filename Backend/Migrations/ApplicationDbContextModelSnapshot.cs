@@ -80,7 +80,7 @@ namespace Backend.Migrations
 
                     b.HasIndex("ScheduleId");
 
-                    b.ToTable("Employees");
+                    b.ToTable("Employee");
                 });
 
             modelBuilder.Entity("Backend.Models.PayGrade", b =>
@@ -110,7 +110,7 @@ namespace Backend.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("EmployeeId")
+                    b.Property<int?>("EmployeeId")
                         .HasColumnType("integer");
 
                     b.Property<float>("Sales")
@@ -237,7 +237,7 @@ namespace Backend.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("EmployeeId")
+                    b.Property<int?>("EmployeeId")
                         .HasColumnType("integer");
 
                     b.Property<DateTime>("TimeOffDate")
@@ -287,22 +287,16 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Performance", b =>
                 {
-                    b.HasOne("Backend.Models.Employee", "Employee")
+                    b.HasOne("Backend.Models.Employee", null)
                         .WithMany("Performance")
-                        .HasForeignKey("EmployeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Employee");
+                        .HasForeignKey("EmployeeId");
                 });
 
             modelBuilder.Entity("Backend.Models.TimeOffRequest", b =>
                 {
                     b.HasOne("Backend.Models.Employee", "Employee")
                         .WithMany("TimeOffRequest")
-                        .HasForeignKey("EmployeeId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("EmployeeId");
 
                     b.Navigation("Employee");
                 });
