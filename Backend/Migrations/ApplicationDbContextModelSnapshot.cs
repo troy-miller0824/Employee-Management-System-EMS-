@@ -49,7 +49,8 @@ namespace Backend.Migrations
                     b.Property<int>("PayGradeId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("PersonalInfoId")
+                    b.Property<int?>("PersonalInfoId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     b.Property<string>("Phone")
@@ -63,7 +64,8 @@ namespace Backend.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("ScheduleId")
+                    b.Property<int?>("ScheduleId")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("integer");
 
                     b.Property<string>("State")
@@ -260,9 +262,7 @@ namespace Backend.Migrations
 
                     b.HasOne("Backend.Models.PersonalInfo", "PersonalInfo")
                         .WithMany()
-                        .HasForeignKey("PersonalInfoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("PersonalInfoId");
 
                     b.HasOne("Backend.Models.Role", "Role")
                         .WithMany()
@@ -272,9 +272,7 @@ namespace Backend.Migrations
 
                     b.HasOne("Backend.Models.Schedule", "Schedule")
                         .WithMany()
-                        .HasForeignKey("ScheduleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ScheduleId");
 
                     b.Navigation("PayGrade");
 
@@ -296,7 +294,8 @@ namespace Backend.Migrations
                 {
                     b.HasOne("Backend.Models.Employee", "Employee")
                         .WithMany("TimeOffRequest")
-                        .HasForeignKey("EmployeeId");
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Employee");
                 });
