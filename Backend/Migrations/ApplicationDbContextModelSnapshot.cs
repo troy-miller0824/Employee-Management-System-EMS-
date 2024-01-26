@@ -179,46 +179,46 @@ namespace Backend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ScheduleId"));
 
-                    b.Property<DateTime>("FridayEnd")
+                    b.Property<DateTime?>("FridayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("FridayStart")
+                    b.Property<DateTime?>("FridayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("MondayEnd")
+                    b.Property<DateTime?>("MondayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("MondayStart")
+                    b.Property<DateTime?>("MondayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("SaturdayEnd")
+                    b.Property<DateTime?>("SaturdayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("SaturdayStart")
+                    b.Property<DateTime?>("SaturdayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("SundayEnd")
+                    b.Property<DateTime?>("SundayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("SundayStart")
+                    b.Property<DateTime?>("SundayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("ThursdayEnd")
+                    b.Property<DateTime?>("ThursdayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("ThursdayStart")
+                    b.Property<DateTime?>("ThursdayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("TuesdayEnd")
+                    b.Property<DateTime?>("TuesdayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("TuesdayStart")
+                    b.Property<DateTime?>("TuesdayStart")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("WednesdayEnd")
+                    b.Property<DateTime?>("WednesdayEnd")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("WednesdayStart")
+                    b.Property<DateTime?>("WednesdayStart")
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("ScheduleId");
