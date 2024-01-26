@@ -133,20 +133,19 @@ namespace Backend.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("PersonalInfoId"));
 
-                    b.Property<long>("AccountNumber")
+                    b.Property<long?>("AccountNumber")
                         .HasColumnType("bigint");
 
-                    b.Property<DateTime>("Birthdate")
+                    b.Property<DateTime?>("Birthdate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("HireDate")
+                    b.Property<DateTime?>("HireDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("RoutingNumber")
+                    b.Property<long?>("RoutingNumber")
                         .HasColumnType("bigint");
 
                     b.Property<string>("SSN")
-                        .IsRequired()
                         .HasMaxLength(9)
                         .HasColumnType("character varying(9)");
 
