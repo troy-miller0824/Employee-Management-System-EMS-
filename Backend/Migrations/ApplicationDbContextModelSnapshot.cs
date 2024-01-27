@@ -284,9 +284,12 @@ namespace Backend.Migrations
 
             modelBuilder.Entity("Backend.Models.Performance", b =>
                 {
-                    b.HasOne("Backend.Models.Employee", null)
+                    b.HasOne("Backend.Models.Employee", "Employee")
                         .WithMany("Performance")
-                        .HasForeignKey("EmployeeId");
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Employee");
                 });
 
             modelBuilder.Entity("Backend.Models.TimeOffRequest", b =>
